@@ -38,9 +38,7 @@ jobs:
         git config user.name "GitHub Actions"
         git add manifests/random-bot/deployment.yaml
 
-        if git diff --staged --quiet; then
-          echo "Нет изменений для коммита, пропускаем шаг."
-        else
-          git commit -m "ci: update random-bot image tag to $IMAGE_TAG [skip ci]"
-          git push origin main
-        fi
+        # Проверка: если в индексе есть изменения, делаем коммит и пуш.
+        # Если изменений нет, команда завершится успешно (exit code 0).
+        git diff --cached --quiet || git commit -m "ci: update random-bot image tag to $IMAGE_TAG [skip ci]"
+        git diff --cached --quiet || git push origin main
